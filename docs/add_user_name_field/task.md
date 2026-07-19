@@ -1,0 +1,12 @@
+- [x] 1. `types/index.ts` の `Transaction` に `user_name`, `user_email` を追加
+- [x] 2. `store/useInventoryStore.ts` を修正
+  - [x] `AllowedUser` に `name` 追加
+  - [x] `currentUserEmail` 状態の追加と保持
+  - [x] `fetchData` 時の `name` 読み込み対応
+  - [x] `addTransaction` 時に `user_name`, `user_email` をトランザクションに付与
+- [x] 3. `services/api.ts` の `updateAllowedUsers` 修正 (Firestoreへの `name` 保存)
+- [x] 4. `SettingsPage.tsx` の修正 (ユーザー名入力UIの追加)
+- [x] 5. `TransactionHistory.tsx` の修正 (操作者カラムの追加)
+- [x] 6. Dashboard の確認
+- [x] 7. アプリのビルド
+- [x] 8. Firebase デプロイ (完了)

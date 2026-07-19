@@ -1,0 +1,4 @@
+- [ ] 1. `TransactionHistory.tsx` にフィルターステートと絞り込みロジックを追加
+- [ ] 2. `TransactionHistory.tsx` のテーブルヘッダーにフィルターUI（アイコン・ポップアップ）を実装
+- [ ] 3. アプリのビルド
+- [ ] 4. Firebase へのデプロイ

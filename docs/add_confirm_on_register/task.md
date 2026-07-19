@@ -1,0 +1,3 @@
+- [x] 1. `MaterialModal.tsx` の `handleSubmit` に確認ダイアログ（`window.confirm`）を追加
+- [x] 2. アプリのビルド
+- [x] 3. Firebase へのデプロイ (完了)

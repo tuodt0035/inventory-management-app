@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAllowed() {
+      return request.auth != null && exists(/databases/$(database)/documents/allowed_users/$(request.auth.token.email));
+    }
+    
+    function getRole() {
+      return request.auth == null ? 'viewer' : get(/databases/$(database)/documents/allowed_users/$(request.auth.token.email)).data.role;
+    }
+    
+    function isAdmin() {
+      return isAllowed() && getRole() == 'admin';
+    }
+    
+    function isEditorOrAdmin() {
+      return isAllowed() && (getRole() == 'admin' || getRole() == 'editor');
+    }
+
+    match /allowed_users/{userId} {
+      // 登録済みユーザー、または自分自身のみ読み取り可能
+      allow read: if isAllowed() || (request.auth != null && request.auth.token.email == userId);
+      allow write: if isAdmin();
+    }
+    
+    match /materials/{document=**} {
+      allow read: if isAllowed();
+      allow write: if isEditorOrAdmin();
+    }
+    
+    match /transactions/{document=**} {
+      allow read: if isAllowed();
+      allow write: if isEditorOrAdmin();
+    }
+    
+    match /config/{document=**} {
+      allow read: if isAllowed();
+      // システム設定（初期化フラグなど）は管理者のみ書き込み可能
+      allow write: if isAdmin();
+    }
+  }
+}

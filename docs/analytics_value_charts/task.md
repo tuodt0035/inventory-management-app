@@ -1,0 +1,4 @@
+- `[x]` AnalyticsPage.tsx でメーカー別 在庫金額割合の計算ロジック（`supplierValueData`）を追加
+- `[x]` AnalyticsPage.tsx で資材タイプ別 在庫金額割合の計算ロジック（`typeValueData`）を追加
+- `[x]` AnalyticsPage.tsx のUIに2つの新しい円グラフを追加
+- `[x]` グラフのフォーマッターで金額が ¥ 付きで表示されるように調整

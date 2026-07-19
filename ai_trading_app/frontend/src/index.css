@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-premium-bg: #0B0E14;
+  --color-premium-card: #131722;
+  --color-premium-border: #2A2E39;
+  --color-premium-accent: #2962ff;
+  --color-premium-accent-hover: #1e53e5;
+  --color-premium-text: #D1D4DC;
+  --color-premium-muted: #8A91A5;
+  --color-premium-success: #089981;
+  --color-premium-danger: #f23645;
+  --color-premium-chart-bg: #131722;
+  --color-premium-toolbar: #131722;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-[var(--color-premium-bg)] text-[var(--color-premium-text)] font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-premium-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-premium-muted);
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-[var(--color-premium-card)]/80 border border-[var(--color-premium-border)] rounded-none backdrop-blur-md;
+}
+
+/* Hide TradingView Logo */
+#tv-attr-logo,
+.tv-lightweight-charts-logo,
+a[href*="tradingview.com"] {
+  display: none !important;
+}

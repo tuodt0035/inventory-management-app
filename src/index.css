@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #2563eb;
+  --color-brand-secondary: #f8fafc;
+  --color-brand-accent: #1e40af;
+  --color-neutral-light: #f1f5f9;
+  --color-neutral-dark: #0f172a;
+}
+
+@layer base {
+  body {
+    @apply bg-neutral-light text-neutral-dark font-sans antialiased;
+  }
+}

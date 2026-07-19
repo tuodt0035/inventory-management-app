@@ -1,0 +1,6 @@
+- `[x]` `MaterialModal.tsx` の修正
+  - `[x]` 新規登録時のみ表示される「初期入庫数」フィールドの追加
+- `[x]` `useInventoryStore.ts` の修正
+  - `[x]` `addMaterial` 関数で `initial_stock` を受け取る処理の追加
+  - `[x]` `initial_stock > 0` の場合、`addTransaction` を用いて初期入庫履歴を作成する処理の追加
+- `[x]` 動作確認と `walkthrough.md` の作成
